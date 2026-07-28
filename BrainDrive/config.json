@@ -1,0 +1,132 @@
+{
+  "root_folder": "",
+  "ignored_folders": [
+    ".git",
+    "node_modules",
+    "venv",
+    "__pycache__",
+    ".venv",
+    "$RECYCLE.BIN",
+    "System Volume Information",
+    ".Trash",
+    "AppData"
+  ],
+  "extensions": [
+    ".xlsx",
+    ".xls",
+    ".xlsm",
+    ".csv",
+    ".pdf",
+    ".docx",
+    ".pptx",
+    ".txt",
+    ".doc",
+    ".ppt",
+    ".png",
+    ".jpg",
+    ".jpeg"
+  ],
+  "minimum_confidence": 90,
+  "preview_before_move": true,
+  "auto_rename_duplicates": true,
+  "organized_root": "Organized",
+  "keyword_rules": {
+    "Legal": [
+      "Lease",
+      "Agreement",
+      "LOI",
+      "Rent",
+      "Contract",
+      "NDA",
+      "Legal",
+      "Deed",
+      "Litigation",
+      "Compliance"
+    ],
+    "Sales": [
+      "Sales",
+      "Orders",
+      "Revenue",
+      "Quotation",
+      "Quote",
+      "Pipeline",
+      "CRM",
+      "Deal",
+      "Proposal"
+    ],
+    "Finance": [
+      "Invoice",
+      "GST",
+      "Tax",
+      "P&L",
+      "Profit",
+      "Loss",
+      "Balance",
+      "Ledger",
+      "Payment",
+      "Budget",
+      "Expense",
+      "Finance",
+      "Accounting",
+      "Receipt"
+    ],
+    "HR": [
+      "Attendance",
+      "Payroll",
+      "Salary",
+      "Resume",
+      "CV",
+      "Employee",
+      "Hiring",
+      "Onboarding",
+      "Leave",
+      "HR"
+    ],
+    "Dashboards": [
+      "Dashboard",
+      "Power BI",
+      "PowerBI",
+      "KPI",
+      "Analytics",
+      "Report",
+      "Metrics"
+    ],
+    "Projects": [
+      "SiteIQ",
+      "Project",
+      "Milestone",
+      "Sprint",
+      "Deliverable",
+      "Roadmap"
+    ],
+    "Marketing": [
+      "Competition",
+      "Marketing",
+      "Campaign",
+      "Brand",
+      "SEO",
+      "Social",
+      "Advertisement",
+      "Promo"
+    ],
+    "Operations": [
+      "Operations",
+      "Ops",
+      "Logistics",
+      "Inventory",
+      "Supply",
+      "Vendor",
+      "Procurement"
+    ],
+    "IT": [
+      "IT",
+      "Server",
+      "Network",
+      "Backup",
+      "Software",
+      "Hardware",
+      "Infrastructure",
+      "Security"
+    ]
+  }
+}
