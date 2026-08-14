@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BrainDrive — Offline file intelligence</title>
+    <meta
+      name="description"
+      content="BrainDrive scans OneDrive or any folder, classifies files offline, and organizes them into Year / Category / Month — with preview and undo. No cloud AI."
+    />
+    <meta name="theme-color" content="#0F1419" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="nav">
+      <a class="brand" href="#top">
+        <img src="favicon.svg" width="28" height="28" alt="" />
+        BrainDrive
+      </a>
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Live demo</a>
+        <a href="#start">Get started</a>
+      </nav>
+      <a class="btn btn-ghost" href="https://github.com/ayushk59k-oss/BrainDrive">GitHub</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">V1 · Rule-based · Fully offline</p>
+        <h1>Your files already know where they belong.</h1>
+        <p class="lede">
+          BrainDrive scans OneDrive or any folder, reads names and contents on
+          your machine, then proposes a clean
+          <code>Year / Category / Month</code> layout. Preview every move.
+          Undo everything. Nothing leaves your computer.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Try the live demo</a>
+          <a class="btn btn-ghost" href="#start">Run on Windows</a>
+        </div>
+        <ul class="stats">
+          <li><strong>0</strong> cloud APIs</li>
+          <li><strong>100k+</strong> files per scan</li>
+          <li><strong>1</strong> click undo</li>
+        </ul>
+      </section>
+
+      <section class="window-wrap" aria-label="BrainDrive desktop preview">
+        <div class="window">
+          <div class="window-bar">
+            <span class="dot red"></span>
+            <span class="dot amber"></span>
+            <span class="dot green"></span>
+            <span class="window-title">BrainDrive — File Intelligence</span>
+          </div>
+          <div class="window-body">
+            <aside>
+              <button type="button" class="side-btn active">Scan</button>
+              <button type="button" class="side-btn">Preview</button>
+              <button type="button" class="side-btn">Move</button>
+              <button type="button" class="side-btn">Undo</button>
+              <button type="button" class="side-btn">Settings</button>
+            </aside>
+            <div class="window-main">
+              <div class="stat-row">
+                <article><span>Scanned</span><strong>12,480</strong></article>
+                <article><span>Classified</span><strong>12,103</strong></article>
+                <article><span>Duplicates</span><strong>214</strong></article>
+                <article><span>Ready to move</span><strong>11,889</strong></article>
+              </div>
+              <div class="progress"><span></span></div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>File</th>
+                    <th>Suggested path</th>
+                    <th>Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Invoice_Jan-26.pdf</td>
+                    <td>2026/Finance/January/</td>
+                    <td>Date + keyword</td>
+                  </tr>
+                  <tr>
+                    <td>Contract_Mar25.docx</td>
+                    <td>2025/Legal/March/</td>
+                    <td>Legal keywords</td>
+                  </tr>
+                  <tr>
+                    <td>Sales_Orders_Jul25.xlsx</td>
+                    <td>2025/Sales/July/</td>
+                    <td>Sales + Jul'25</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="section">
+        <h2>Five steps. No surprises.</h2>
+        <ol class="steps">
+          <li>
+            <span>01</span>
+            <h3>Choose a folder</h3>
+            <p>Point BrainDrive at OneDrive or any directory. Ignored folders stay ignored.</p>
+          </li>
+          <li>
+            <span>02</span>
+            <h3>Scan offline</h3>
+            <p>Recursive index, SHA-256 hashes, SQLite persistence, incremental updates.</p>
+          </li>
+          <li>
+            <span>03</span>
+            <h3>Preview first</h3>
+            <p>Review suggested Year / Category / Month paths in the UI and Preview.csv.</p>
+          </li>
+          <li>
+            <span>04</span>
+            <h3>Move safely</h3>
+            <p>Creates folders, auto-renames duplicates, never overwrites an existing file.</p>
+          </li>
+          <li>
+            <span>05</span>
+            <h3>Undo anytime</h3>
+            <p>Every move is logged. Restore the whole batch from SQLite + MoveLog.csv.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="features" class="section">
+        <h2>Built for messy shared drives.</h2>
+        <div class="features">
+          <article>
+            <h3>Filename date parser</h3>
+            <p>
+              Understands <code>Jan-26</code>, <code>January 2026</code>,
+              <code>Jul'25</code>, <code>2026 Jan</code>, and month-only names.
+            </p>
+          </article>
+          <article>
+            <h3>Keyword categories</h3>
+            <p>
+              Legal, Sales, Finance, HR, Dashboards, Projects, Marketing,
+              Operations, IT — all editable in <code>config.json</code>.
+            </p>
+          </article>
+          <article>
+            <h3>Content sampling</h3>
+            <p>
+              Optional offline text from PDF, DOCX, XLSX, CSV, TXT, and PPTX
+              when the filename is not enough.
+            </p>
+          </article>
+          <article>
+            <h3>Never overwrite</h3>
+            <p>
+              Duplicate names become <code>_1</code>, <code>_2</code>. Same-hash
+              files are flagged instead of copied blindly.
+            </p>
+          </article>
+          <article>
+            <h3>Desktop + CLI</h3>
+            <p>
+              CustomTkinter GUI for review, or headless
+              <code>--cli-scan</code> for large libraries.
+            </p>
+          </article>
+          <article>
+            <h3>Private by design</h3>
+            <p>
+              V1 uses zero LLM APIs. Classification stays on disk, in SQLite,
+              under your account.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="demo" class="section">
+        <h2>Live demo — organize a messy folder</h2>
+        <p class="section-lede">
+          This runs in your browser. Same rules as V1: dates from names,
+          categories from keywords, preview before move.
+        </p>
+        <div class="demo">
+          <div class="demo-controls">
+            <button type="button" class="btn btn-primary" id="btn-scan">Scan</button>
+            <button type="button" class="btn btn-ghost" id="btn-preview" disabled>Preview</button>
+            <button type="button" class="btn btn-ghost" id="btn-move" disabled>Move</button>
+            <button type="button" class="btn btn-ghost" id="btn-undo" disabled>Undo</button>
+            <p class="demo-status" id="demo-status">Ready. Click Scan to classify 8 sample files.</p>
+          </div>
+          <div class="demo-panes">
+            <div>
+              <h3>Source</h3>
+              <ul id="source-list" class="file-list"></ul>
+            </div>
+            <div>
+              <h3>Organized</h3>
+              <ul id="tree-list" class="tree-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="start" class="section start">
+        <h2>Run BrainDrive</h2>
+        <p class="section-lede">
+          Desktop app lives in this repo. Python 3.12+, Windows recommended for
+          OneDrive workflows.
+        </p>
+        <pre><code>git clone https://github.com/ayushk59k-oss/BrainDrive.git
+cd BrainDrive/BrainDrive
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python app.py</code></pre>
+        <p class="fine">
+          Headless: <code>python app.py --cli-scan --root "D:\OneDrive"</code>
+        </p>
+        <a class="btn btn-primary" href="https://github.com/ayushk59k-oss/BrainDrive">Open the repository</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>BrainDrive V1 · Offline rule-based file intelligence</p>
+      <p>
+        <a href="https://github.com/ayushk59k-oss/BrainDrive">Source</a>
+        ·
+        <a href="https://github.com/ayushk59k-oss/BrainDrive/blob/main/README.md">Docs</a>
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
